@@ -71,14 +71,16 @@ a:focus-visible { outline: 1px solid var(--color-acid); outline-offset: 5px; }
 .hero__contact:focus-visible, .hero__contact:focus-visible span { color: var(--color-acid); }
 .hero__portrait { align-self: center; justify-self: end; width: min(100%, 275px); margin: 2rem 2vw 0 0; position: relative; transform: perspective(900px) rotateY(-5deg) translate3d(var(--drift-x),var(--drift-y),0); transition: transform .65s cubic-bezier(.2,.7,.2,1); }
 .hero__portrait-frame { aspect-ratio: .78; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.17); background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 52%,rgba(201,240,90,.035)); box-shadow: 20px 28px 80px rgba(0,0,0,.46); }
-.hero__portrait-frame::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(255,255,255,.055); }
-.hero__portrait-frame::after { content: ""; position: absolute; width: 160%; aspect-ratio: 1; top: 5%; left: -30%; background: radial-gradient(circle,rgba(215,215,205,.12),transparent 65%); }
-.hero__portrait-index, .hero__portrait-caption { position: absolute; z-index: 1; color: #898983; text-transform: uppercase; letter-spacing: .13em; font-size: .52rem; line-height: 1.5; }
+.hero__portrait-image { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.hero__portrait-frame::before { content: ""; position: absolute; z-index: 3; inset: 12px; border: 1px solid rgba(255,255,255,.12); pointer-events: none; }
+.hero__portrait-frame::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(to bottom,rgba(0,0,0,.22),transparent 27%,transparent 62%,rgba(0,0,0,.42)),radial-gradient(ellipse 75% 50% at 50% 35%,rgba(215,215,205,.1),transparent 75%); }
+.hero__portrait-index, .hero__portrait-caption { position: absolute; z-index: 2; color: #f0f0ec; text-shadow: 0 1px 8px rgba(0,0,0,.85); text-transform: uppercase; letter-spacing: .13em; font-size: .52rem; line-height: 1.5; }
 .hero__portrait-index { top: 1.2rem; left: 1.25rem; }
 .hero__portrait-caption { bottom: 1.25rem; left: 1.25rem; }
-.hero__portrait-mark { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding-right: .12em; font: 500 clamp(8rem, 13vw, 12rem)/1 var(--font-display); letter-spacing: -.13em; color: #d1d1ca; text-shadow: 0 15px 60px rgba(255,255,255,.11); }
-.hero__portrait-mark span { color: var(--color-acid); }
-.hero__portrait-cross { position: absolute; z-index: 1; right: 1.25rem; bottom: 1.25rem; color: var(--color-acid); font-size: 1rem; font-weight: 300; }
+.hero__portrait-cross { position: absolute; z-index: 2; right: 1.25rem; bottom: 1.25rem; color: var(--color-acid); font-size: 1rem; font-weight: 300; text-shadow: 0 1px 8px rgba(0,0,0,.85); }
+.hero__quote { margin: 1.1rem 0 0; padding-left: 1.15rem; border-left: 1px solid rgba(201,240,90,.5); }
+.hero__quote p { margin: 0; color: #d8d8d2; font: 400 clamp(1rem, 1.25vw, 1.2rem)/1.4 var(--font-display); letter-spacing: -.025em; }
+.hero__quote cite { display: block; margin-top: .35rem; color: #85857f; font-size: .58rem; font-style: normal; letter-spacing: .08em; }
 .hero__specialisation { display: flex; flex-direction: column; gap: .26rem; margin: 1.1rem 0 0; padding-left: 1.15rem; border-left: 1px solid rgba(201,240,90,.5); color: #9b9b95; font-size: .62rem; line-height: 1.5; letter-spacing: .025em; }
 .hero__specialisation span { margin-bottom: .28rem; color: #85857f; font-size: .54rem; text-transform: uppercase; letter-spacing: .13em; }
 .hero__edge { position: absolute; bottom: 1.75rem; color: #85857f; font-size: .52rem; text-transform: uppercase; letter-spacing: .12em; }
@@ -108,11 +110,12 @@ a:focus-visible { outline: 1px solid var(--color-acid); outline-offset: 5px; }
   .hero__availability { display: none; }
   .hero__headline { max-width: 12ch; font-size: clamp(3.6rem,12vw,6rem); }
   .hero__lower { margin-top: 2rem; }
-  .hero__portrait { position: absolute; z-index: 0; right: var(--gutter); bottom: 4.8rem; width: min(32vw,175px); opacity: .7; margin: 0; transform: rotateY(-5deg); }
-  .hero__portrait-frame { aspect-ratio: .8; }
-  .hero__portrait-mark { font-size: clamp(5rem,16vw,8rem); }
+  .hero__portrait { position: relative; z-index: 2; right: auto; bottom: auto; justify-self: end; width: min(44vw,230px); margin: 0; transform: none; }
+  .hero__portrait-frame { aspect-ratio: .78; }
   .hero__portrait-index, .hero__portrait-caption, .hero__portrait-cross { display: none; }
-  .hero__specialisation { font-size: .53rem; padding-left: .65rem; margin-top: .65rem; }
+  .hero__quote { margin-top: .8rem; padding-left: .8rem; }
+  .hero__quote p { font-size: clamp(.9rem, 3.4vw, 1.05rem); }
+  .hero__specialisation { font-size: .53rem; padding-left: .65rem; margin-top: .8rem; }
   .hero__edge { bottom: 1.25rem; font-size: .46rem; }
   .hero__edge--right { display: none; }
 }
@@ -130,7 +133,7 @@ a:focus-visible { outline: 1px solid var(--color-acid); outline-offset: 5px; }
   .hero__actions { align-items: flex-start; flex-direction: column; gap: .25rem; }
   .button { min-height: 46px; gap: 1.4rem; padding-inline: .85rem; font-size: .64rem; }
   .hero__contact { font-size: .64rem; }
-  .hero__portrait { width: 118px; bottom: 4.25rem; opacity: .58; }
+  .hero__portrait { width: min(46vw,190px); }
   .hero__specialisation { font-size: .48rem; }
   .hero__edge--left { max-width: 15rem; }
 }

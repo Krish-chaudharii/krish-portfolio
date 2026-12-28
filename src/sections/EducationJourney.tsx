@@ -60,9 +60,8 @@ export function EducationJourney() {
             <JourneyReveal className="journey-feature-wrap">
               <ul className="journey-bullet-list">
                 <li className="journey-feature">
-                  <p className="journey-feature__period">2026 &#8212; 27 <span>/ President</span></p>
                   <h4>President, Vividhata Club (2026–27)</h4>
-                  <p>Leading a departmental technical club focused on technology, collaboration, student engagement and initiatives.</p>
+                  <p>Technical Club</p>
                 </li>
               </ul>
             </JourneyReveal>

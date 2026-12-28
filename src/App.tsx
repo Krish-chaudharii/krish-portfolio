@@ -38,13 +38,17 @@ function App() {
         </div>
       </div>
 
-      <aside className="hero__portrait" aria-label="Personal profile mark">
-        <div className="hero__portrait-frame" aria-hidden="true">
+      <aside className="hero__portrait" aria-label="Portrait and personal quote">
+        <div className="hero__portrait-frame">
+          <img className="hero__portrait-image" src="/images/krish-profile.jpeg" alt="Krish speaking at an event while holding a microphone." />
           <span className="hero__portrait-index">K / 01</span>
-          <span className="hero__portrait-mark">K<span>.</span></span>
           <span className="hero__portrait-caption">Curiosity<br />in practice</span>
           <span className="hero__portrait-cross">+</span>
         </div>
+        <blockquote className="hero__quote">
+          <p>“Things are simple, not easy.”</p>
+          <cite>— Krish</cite>
+        </blockquote>
         <p className="hero__specialisation"><span>Focus</span>Machine Learning<br />LLM Reliability<br />Applied Research</p>
       </aside>
 
