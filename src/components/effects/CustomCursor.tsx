@@ -27,6 +27,7 @@ export function CustomCursor() {
       let hovered: Element | null = null
       let magnetic: HTMLElement | null = null
       let projectVisual: HTMLElement | null = null
+      let capabilityGroup: HTMLElement | null = null
       let hero: HTMLElement | null = null
 
       const resetMagnetic = () => {
@@ -41,6 +42,12 @@ export function CustomCursor() {
         projectVisual = null
       }
 
+      const resetCapabilityGroup = () => {
+        capabilityGroup?.style.setProperty('--skill-x', '0px')
+        capabilityGroup?.style.setProperty('--skill-y', '0px')
+        capabilityGroup = null
+      }
+
       const resetHero = () => {
         hero?.style.setProperty('--pointer-x', DEFAULT_LIGHT_X)
         hero?.style.setProperty('--pointer-y', DEFAULT_LIGHT_Y)
@@ -51,11 +58,12 @@ export function CustomCursor() {
 
       const updateHover = (element: Element | null) => {
         const project = element?.closest('.project-entry') ?? null
+        const capability = element?.closest<HTMLElement>('.capability-group') ?? null
         const control = element?.closest('a, button, [role="button"]') ?? null
-        const nextTarget = project ?? control
+        const nextTarget = project ?? capability ?? control
         if (nextTarget !== hovered) {
           hovered = nextTarget
-          layer.dataset.state = project ? 'project' : control?.matches('button, .button') ? 'button' : control ? 'link' : 'default'
+          layer.dataset.state = project ? 'project' : capability ? 'capability' : control?.matches('button, .button') ? 'button' : control ? 'link' : 'default'
         }
 
         const nextMagnetic = element?.closest<HTMLElement>('.site-nav a, .hero__button, .hero__contact, .hero__edge--right, button') ?? null
@@ -68,6 +76,11 @@ export function CustomCursor() {
         if (nextVisual !== projectVisual) {
           resetProjectVisual()
           projectVisual = nextVisual
+        }
+
+        if (capability !== capabilityGroup) {
+          resetCapabilityGroup()
+          capabilityGroup = capability
         }
 
         const nextHero = element?.closest<HTMLElement>('.hero') ?? null
@@ -100,6 +113,12 @@ export function CustomCursor() {
           const bounds = projectVisual.getBoundingClientRect()
           projectVisual.style.setProperty('--visual-x', `${((currentX - bounds.left) / bounds.width - 0.5) * 7}px`)
           projectVisual.style.setProperty('--visual-y', `${((currentY - bounds.top) / bounds.height - 0.5) * 7}px`)
+        }
+
+        if (capabilityGroup) {
+          const bounds = capabilityGroup.getBoundingClientRect()
+          capabilityGroup.style.setProperty('--skill-x', `${((currentX - bounds.left) / bounds.width - 0.5) * 5}px`)
+          capabilityGroup.style.setProperty('--skill-y', `${((currentY - bounds.top) / bounds.height - 0.5) * 3}px`)
         }
 
         if (hero) {
@@ -141,6 +160,7 @@ export function CustomCursor() {
         hovered = null
         resetMagnetic()
         resetProjectVisual()
+        resetCapabilityGroup()
         resetHero()
         if (frame) window.cancelAnimationFrame(frame)
         frame = 0

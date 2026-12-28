@@ -33,6 +33,7 @@
 .cursor-environment[data-state="button"] .custom-cursor::after { inset: 6px; opacity: .95; }
 .cursor-environment[data-state="project"] .custom-cursor { width: 24px; height: 24px; border-color: rgba(201,240,90,.8); background: rgba(201,240,90,.035); }
 .cursor-environment[data-state="project"] .custom-cursor::after { inset: 9px; opacity: .72; }
+.cursor-environment[data-state="capability"] .custom-cursor { width: 16px; height: 16px; border-color: rgba(201,240,90,.72); background: rgba(201,240,90,.055); }
 body.has-custom-cursor { cursor: none; }
 body.has-custom-cursor :is(input, textarea, [contenteditable="true"]) { cursor: text; }
 body.has-custom-cursor select { cursor: default; }

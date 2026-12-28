@@ -3,6 +3,7 @@ import { AppShell } from './components/layout/AppShell'
 import { useReducedMotion } from './hooks/useReducedMotion'
 import { FeaturedProjects } from './sections/FeaturedProjects'
 import { EducationJourney } from './sections/EducationJourney'
+import { TechnicalCapabilities } from './sections/TechnicalCapabilities'
 
 function App() {
   const reducedMotion = useReducedMotion()
@@ -52,6 +53,7 @@ function App() {
     </SectionContainer>
     <FeaturedProjects />
     <EducationJourney />
+    <TechnicalCapabilities />
     </AppShell>
   )
 }
