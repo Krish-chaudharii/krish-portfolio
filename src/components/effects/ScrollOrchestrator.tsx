@@ -52,25 +52,28 @@ export function ScrollOrchestrator() {
         })
       }
 
-      const heroGrid = document.querySelector<HTMLElement>('.hero__grid')
-      const hero = document.querySelector<HTMLElement>('.hero')
-      if (heroGrid && hero) {
-        gsap.fromTo(heroGrid, { backgroundPositionY: '0px' }, {
-          backgroundPositionY: '26px',
-          ease: 'none',
-          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.8 },
+      const finePointer = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)').matches
+      if (finePointer) {
+        const heroGrid = document.querySelector<HTMLElement>('.hero__grid')
+        const hero = document.querySelector<HTMLElement>('.hero')
+        if (heroGrid && hero) {
+          gsap.fromTo(heroGrid, { backgroundPositionY: '0px' }, {
+            backgroundPositionY: '26px',
+            ease: 'none',
+            scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.8 },
+          })
+        }
+
+        gsap.utils.toArray<HTMLElement>('.project-visual__index').forEach((label) => {
+          const visual = label.closest('.project-visual')
+          if (!visual) return
+          gsap.to(label, {
+            y: -10,
+            ease: 'none',
+            scrollTrigger: { trigger: visual, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+          })
         })
       }
-
-      gsap.utils.toArray<HTMLElement>('.project-visual__index').forEach((label) => {
-        const visual = label.closest('.project-visual')
-        if (!visual) return
-        gsap.to(label, {
-          y: -10,
-          ease: 'none',
-          scrollTrigger: { trigger: visual, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
-        })
-      })
     })
 
     const revealTargets = Array.from(document.querySelectorAll<HTMLElement>('.scroll-reveal'))

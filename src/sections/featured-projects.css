@@ -28,7 +28,6 @@
 .project-entry__stack li { color: #85857f; font-size: .58rem; letter-spacing: .025em; }
 .project-entry__stack li + li::before { content: "/"; margin-right: .95rem; color: #4e4e49; }
 .project-visual { --visual-x: 0px; --visual-y: 0px; position: relative; min-height: 310px; overflow: hidden; border: 1px solid rgba(255,255,255,.13); background-color: #101110; transition: border-color .3s ease, background-color .3s ease; }
-.project-entry:hover .project-visual { border-color: rgba(201,240,90,.4); background-color: #121310; }
 .project-visual__index { position: absolute; z-index: 2; top: 1rem; left: 1.1rem; color: #71716b; font-size: .5rem; letter-spacing: .13em; }
 .reliability-visual, .forecast-visual, .mapping-visual, .campfire-visual { position: absolute; inset: 0; transform: translate3d(var(--visual-x),var(--visual-y),0); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
 .reliability-visual { padding: 4rem 2rem 1.5rem; }
@@ -62,17 +61,21 @@
 .campfire-visual b { position: absolute; right: 1rem; bottom: 1rem; color: #686862; font-size: .42rem; font-weight: 400; letter-spacing: .12em; }
 .projects-section__endmark { display: flex; justify-content: space-between; margin: 1.2rem 0 0; color: #65655f; font-size: .5rem; letter-spacing: .13em; }
 
+@media (hover: hover) and (pointer: fine) {
+  .project-entry:hover .project-visual { border-color: rgba(201,240,90,.4); background-color: #121310; }
+}
+
 @media (max-width: 760px) {
   .projects-section { padding-top: 6rem; }
   .projects-section__header { align-items: flex-start; flex-direction: column; gap: 2rem; padding-bottom: 4rem; }
   .projects-section__intro { max-width: 34ch; }
   .project-entry, .project-entry--featured, .project-entry--campfire { grid-template-columns: 1fr; gap: 2rem; padding-block: 3.5rem; }
   .project-entry:nth-child(even) .project-entry__visual-wrap, .project-entry:nth-child(even) .project-entry__content { order: initial; }
-  .project-visual { min-height: clamp(230px, 58vw, 340px); }
+  .project-visual { min-height: clamp(270px, 70vw, 340px); }
   .project-entry h3, .project-entry--featured h3 { font-size: clamp(2.35rem, 9vw, 4rem); }
   .project-entry--campfire h3 { font-size: clamp(2.1rem, 8vw, 3rem); }
 }
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .projects-section__header h2 { font-size: 3rem; }
   .project-entry__eyebrow { font-size: .48rem; }
   .project-entry__description { font-size: .83rem; }
