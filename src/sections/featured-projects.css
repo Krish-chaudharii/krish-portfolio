@@ -3,7 +3,7 @@
 .projects-section__header { display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem; padding-bottom: clamp(4rem, 8vw, 7rem); }
 .projects-section__eyebrow { display: flex; align-items: center; gap: .7rem; margin: 0 0 2rem; color: #999; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; }
 .projects-section__eyebrow i { width: 18px; height: 1px; background: var(--color-acid); }
-.projects-section__eyebrow span { color: #60605b; }
+.projects-section__eyebrow span { color: #85857f; }
 .projects-section__header h2 { margin: 0; font: 500 clamp(3.25rem, 7.2vw, 7rem)/.98 var(--font-display); letter-spacing: -.075em; }
 .projects-section__header h2 em { color: #aeb0a9; font-style: normal; }
 .projects-section__intro { max-width: 25ch; margin: 0 0 .5rem; color: #92928c; font-size: .9rem; line-height: 1.7; }
@@ -59,7 +59,7 @@
 .campfire-visual > span { display: block; color: #a4a49d; line-height: 1.7; }
 .campfire-visual i { position: relative; display: block; width: 72%; height: 1px; margin-top: 1.2rem; background: rgba(255,255,255,.17); }.campfire-visual i:nth-of-type(2) { width: 54%; }.campfire-visual i:nth-of-type(3) { width: 63%; }
 .campfire-visual b { position: absolute; right: 1rem; bottom: 1rem; color: #686862; font-size: .42rem; font-weight: 400; letter-spacing: .12em; }
-.projects-section__endmark { display: flex; justify-content: space-between; margin: 1.2rem 0 0; color: #65655f; font-size: .5rem; letter-spacing: .13em; }
+.projects-section__endmark { display: flex; justify-content: space-between; margin: 1.2rem 0 0; color: #85857f; font-size: .5rem; letter-spacing: .13em; }
 
 @media (hover: hover) and (pointer: fine) {
   .project-entry:hover .project-visual { border-color: rgba(201,240,90,.4); background-color: #121310; }

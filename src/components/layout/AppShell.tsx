@@ -6,10 +6,11 @@ import { Navigation } from './Navigation'
 export function AppShell({ children }: PropsWithChildren) {
   return (
     <div className="app-shell" id="top">
+      <a className="skip-link" href="#main">Skip to content</a>
       <CustomCursor />
       <ScrollOrchestrator />
       <Navigation />
-      {children}
+      <main id="main">{children}</main>
       <footer className="site-footer">
         <div className="site-footer__inner">
           <div className="site-footer__main">

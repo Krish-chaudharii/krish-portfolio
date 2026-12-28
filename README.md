@@ -1,26 +1,54 @@
-# Krish — Portfolio foundation
+# KRISH. — AI & Engineering
 
-Phase one establishes the design system and application infrastructure. The current screen is a temporary specimen for typography, palette, spacing and UI primitives; it is not the portfolio content.
+A personal portfolio for work across AI, machine learning, evaluation and engineering. It presents selected projects, education and experience, technical capabilities, and contact links in a responsive editorial layout.
+
+## Features and technology
+
+- Responsive hero, selected projects, education and journey, technical skills, and contact sections.
+- GSAP and ScrollTrigger section reveals, page progress, and desktop cursor interactions.
+- Reduced-motion support, keyboard focus styles, and touch-friendly navigation.
+- React 19, TypeScript, Vite, Tailwind CSS 4, and GSAP.
 
 ## Run locally
+
+Requirements: Node.js compatible with Vite 7 and npm.
 
 ```sh
 npm install
 npm run dev
 ```
 
-Create an optimized production build with `npm run build`.
+Vite prints the local development URL in the terminal.
 
-## Structure
+## Build and preview
 
-- `src/components/layout` — app shell, navigation and responsive section wrapper.
-- `src/components/ui` — small reusable typography and control primitives.
-- `src/components/effects` — optional effect mount points, currently inert.
-- `src/hooks` — browser preference hooks such as reduced motion.
-- `src/lib` — shared animation registration and utilities.
-- `src/sections` — future portfolio sections.
-- `src/data` — future authored content, kept out of UI components.
-- `src/assets` and `public/images` — local and public media.
-- `src/styles` — Tailwind entry point, tokens and global responsive styles.
+```sh
+npm run typecheck
+npm run build
+npm run preview
+```
 
-GSAP and ScrollTrigger are registered lazily through `registerAnimationPlugins`; Framer Motion is available for future component transitions. No scroll smoothing or 3D runtime is loaded in this phase.
+The production site is written to `dist/`. The preview command serves that build locally.
+
+## Deployment
+
+The project includes `vercel.json` with the Vite build command and `dist` output directory. Import the repository into Vercel and use the detected Vite project settings. This site uses in-page hash navigation and has no path-based routes, so it does not need a catch-all rewrite.
+
+Once the public domain is known, set `VITE_SITE_URL` in the deployment environment to the site origin, for example `https://your-confirmed-domain`. The build then adds the canonical URL and `og:url`. Without that setting, both tags are omitted. Do not commit a real `.env` file; `.env.example` is safe to commit.
+
+## Project structure
+
+- `src/App.tsx` — page composition.
+- `src/components/layout` — app shell, navigation, and section wrapper.
+- `src/components/effects` — custom cursor and coordinated scroll effects.
+- `src/sections` — project, education, capabilities, and contact sections with their styles.
+- `src/hooks` — browser preference hooks.
+- `src/lib` — GSAP plugin registration.
+- `src/styles` — design tokens and global responsive styles.
+- `public` — public static files, including the favicon.
+
+## Contact
+
+- Email: [connectkrishchaudhary@gmail.com](mailto:connectkrishchaudhary@gmail.com)
+- LinkedIn: [krish-chaudharii2](https://www.linkedin.com/in/krish-chaudharii2/)
+- GitHub: [Krish-chaudharii](https://github.com/Krish-chaudharii)

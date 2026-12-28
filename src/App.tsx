@@ -12,8 +12,7 @@ function App() {
   return (
     <AppShell>
     <SectionContainer
-      as="main"
-      id="main"
+      as="section"
       className={`hero${reducedMotion ? ' hero--still' : ''}`}
       aria-labelledby="hero-title"
     >
