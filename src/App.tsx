@@ -2,6 +2,7 @@ import { useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { SectionContainer } from './components/layout/SectionContainer'
 import { AppShell } from './components/layout/AppShell'
 import { useReducedMotion } from './hooks/useReducedMotion'
+import { FeaturedProjects } from './sections/FeaturedProjects'
 
 function App() {
   const heroRef = useRef<HTMLElement>(null)
@@ -77,6 +78,7 @@ function App() {
       <div className="hero__edge hero__edge--left" aria-hidden="true">PERSONAL PORTFOLIO &#8212; 2026</div>
       <a className="hero__edge hero__edge--right" href="#work">Scroll to explore <span>↓</span></a>
     </SectionContainer>
+    <FeaturedProjects />
     </AppShell>
   )
 }
