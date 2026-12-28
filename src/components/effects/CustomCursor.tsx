@@ -66,7 +66,7 @@ export function CustomCursor() {
           layer.dataset.state = project ? 'project' : capability ? 'capability' : control?.matches('button, .button') ? 'button' : control ? 'link' : 'default'
         }
 
-        const nextMagnetic = element?.closest<HTMLElement>('.site-nav a, .hero__button, .hero__contact, .hero__edge--right, button') ?? null
+        const nextMagnetic = element?.closest<HTMLElement>('.site-nav a, .hero__button, .hero__contact, .hero__edge--right, .contact-cta, .contact-socials a, .site-footer__nav a, .site-footer__back-top, button') ?? null
         if (nextMagnetic !== magnetic) {
           resetMagnetic()
           magnetic = nextMagnetic

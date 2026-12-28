@@ -4,6 +4,7 @@ import { useReducedMotion } from './hooks/useReducedMotion'
 import { FeaturedProjects } from './sections/FeaturedProjects'
 import { EducationJourney } from './sections/EducationJourney'
 import { TechnicalCapabilities } from './sections/TechnicalCapabilities'
+import { ContactExperience } from './sections/ContactExperience'
 
 function App() {
   const reducedMotion = useReducedMotion()
@@ -54,6 +55,7 @@ function App() {
     <FeaturedProjects />
     <EducationJourney />
     <TechnicalCapabilities />
+    <ContactExperience />
     </AppShell>
   )
 }

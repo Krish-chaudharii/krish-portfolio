@@ -37,11 +37,11 @@
 body.has-custom-cursor { cursor: none; }
 body.has-custom-cursor :is(input, textarea, [contenteditable="true"]) { cursor: text; }
 body.has-custom-cursor select { cursor: default; }
-body.has-custom-cursor :is(.site-nav a, .hero__button, .hero__contact, .hero__edge--right, button) {
+body.has-custom-cursor :is(.site-nav a, .hero__button, .hero__contact, .hero__edge--right, .contact-cta, .contact-socials a, .site-footer__nav a, .site-footer__back-top, button) {
   translate: var(--mag-x, 0px) var(--mag-y, 0px);
   transition: translate .32s cubic-bezier(.2,.7,.2,1), color .2s ease, border-color .2s ease, background-color .2s ease, transform .25s cubic-bezier(.2,.8,.2,1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cursor-environment, .custom-cursor, body.has-custom-cursor :is(.site-nav a, .hero__button, .hero__contact, .hero__edge--right, button) { transition: none; }
+  .cursor-environment, .custom-cursor, body.has-custom-cursor :is(.site-nav a, .hero__button, .hero__contact, .hero__edge--right, .contact-cta, .contact-socials a, .site-footer__nav a, .site-footer__back-top, button) { transition: none; }
 }
