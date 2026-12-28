@@ -2,6 +2,7 @@ import { SectionContainer } from './components/layout/SectionContainer'
 import { AppShell } from './components/layout/AppShell'
 import { useReducedMotion } from './hooks/useReducedMotion'
 import { FeaturedProjects } from './sections/FeaturedProjects'
+import { EducationJourney } from './sections/EducationJourney'
 
 function App() {
   const reducedMotion = useReducedMotion()
@@ -50,6 +51,7 @@ function App() {
       <a className="hero__edge hero__edge--right" href="#work">Scroll to explore <span>↓</span></a>
     </SectionContainer>
     <FeaturedProjects />
+    <EducationJourney />
     </AppShell>
   )
 }
