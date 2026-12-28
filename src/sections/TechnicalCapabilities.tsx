@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState, type PropsWithChildren } from 'react'
-import { useReducedMotion } from '../hooks/useReducedMotion'
+import type { PropsWithChildren } from 'react'
 import './technical-capabilities.css'
 
 const capabilities = [
@@ -26,31 +25,7 @@ const capabilities = [
 ]
 
 function CapabilityReveal({ children, className = '' }: PropsWithChildren<{ className?: string }>) {
-  const ref = useRef<HTMLDivElement>(null)
-  const reducedMotion = useReducedMotion()
-  const [visible, setVisible] = useState(reducedMotion)
-
-  useEffect(() => {
-    if (reducedMotion) {
-      setVisible(true)
-      return
-    }
-    const element = ref.current
-    if (!element || !('IntersectionObserver' in window)) {
-      setVisible(true)
-      return
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setVisible(true)
-        observer.unobserve(element)
-      }
-    }, { threshold: 0.12 })
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [reducedMotion])
-
-  return <div ref={ref} className={`capability-reveal${visible ? ' is-visible' : ''}${reducedMotion ? ' is-still' : ''} ${className}`}>{children}</div>
+  return <div className={`capability-reveal scroll-reveal ${className}`}>{children}</div>
 }
 
 export function TechnicalCapabilities() {

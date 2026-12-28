@@ -22,7 +22,7 @@
 .contact-socials__detail { color: #74746e; font-size: .58rem; }
 .contact-socials__arrow { justify-self: end; color: #777771; font-size: .9rem; transition: color .2s ease, transform .2s ease; }
 .contact-socials a:hover .contact-socials__arrow { color: var(--color-acid); transform: translate(2px,-2px); }
-.contact-reveal { opacity: 0; transform: translateY(22px); transition: opacity .72s ease, transform .72s cubic-bezier(.2,.7,.2,1); }
+.contact-reveal { opacity: 0; transform: translateY(22px); transition: opacity .72s ease var(--reveal-delay, 0ms), transform .72s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms); }
 .contact-reveal.is-visible { opacity: 1; transform: translateY(0); }
 .contact-reveal.is-still { opacity: 1; transform: none; transition: none; }
 

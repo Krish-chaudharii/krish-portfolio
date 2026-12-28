@@ -41,7 +41,7 @@
 .journey-compact-entry__rank { color: #d5d5ce !important; }
 .journey-compact-entry__rank strong { margin-left: .35rem; color: var(--color-acid); font: 500 1.3rem/1 var(--font-display); }
 .journey-section__endmark { display: flex; justify-content: space-between; margin: clamp(3rem, 5vw, 4.5rem) 0 0; padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,.1); color: #65655f; font-size: .5rem; letter-spacing: .13em; }
-.journey-reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+.journey-reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease var(--reveal-delay, 0ms), transform .65s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms); }
 .journey-reveal.is-visible { opacity: 1; transform: translateY(0); }
 .journey-reveal.is-still { opacity: 1; transform: none; transition: none; }
 

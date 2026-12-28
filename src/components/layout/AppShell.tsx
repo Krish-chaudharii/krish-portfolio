@@ -1,11 +1,13 @@
 import type { PropsWithChildren } from 'react'
 import { CustomCursor } from '../effects/CustomCursor'
+import { ScrollOrchestrator } from '../effects/ScrollOrchestrator'
 import { Navigation } from './Navigation'
 
 export function AppShell({ children }: PropsWithChildren) {
   return (
     <div className="app-shell" id="top">
       <CustomCursor />
+      <ScrollOrchestrator />
       <Navigation />
       {children}
       <footer className="site-footer">

@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { useReducedMotion } from '../hooks/useReducedMotion'
+import { type CSSProperties } from 'react'
 import './featured-projects.css'
 
 type Project = {
@@ -66,31 +65,10 @@ function ProjectVisual({ kind, number }: { kind: Project['visual']; number: stri
   )
 }
 
-function ProjectEntry({ project, index, reducedMotion }: { project: Project; index: number; reducedMotion: boolean }) {
-  const entryRef = useRef<HTMLElement>(null)
-  const [visible, setVisible] = useState(reducedMotion)
-
-  useEffect(() => {
-    if (reducedMotion) {
-      setVisible(true)
-      return
-    }
-    const entry = entryRef.current
-    if (!entry) return
-    const observer = new IntersectionObserver(([item]) => {
-      if (item.isIntersecting) {
-        setVisible(true)
-        observer.unobserve(entry)
-      }
-    }, { threshold: 0.12 })
-    observer.observe(entry)
-    return () => observer.disconnect()
-  }, [reducedMotion])
-
+function ProjectEntry({ project, index }: { project: Project; index: number }) {
   return (
     <article
-      ref={entryRef}
-      className={`project-entry${project.featured ? ' project-entry--featured' : ''} project-entry--${project.visual}${visible ? ' is-visible' : ''}${reducedMotion ? ' is-still' : ''}`}
+      className={`project-entry scroll-reveal${project.featured ? ' project-entry--featured' : ''} project-entry--${project.visual}`}
       style={{ '--entry-delay': `${index * 90}ms` } as CSSProperties}
     >
       <div className="project-entry__visual-wrap"><ProjectVisual kind={project.visual} number={project.number} /></div>
@@ -108,8 +86,6 @@ function ProjectEntry({ project, index, reducedMotion }: { project: Project; ind
 }
 
 export function FeaturedProjects() {
-  const reducedMotion = useReducedMotion()
-
   return (
     <section className="projects-section" id="work" aria-labelledby="projects-title">
       <div className="projects-section__inner">
@@ -118,7 +94,7 @@ export function FeaturedProjects() {
           <p className="projects-section__intro">A selection of work across evaluation, forecasting and accessible technology.</p>
         </header>
         <div className="projects-list">
-          {projects.map((project, index) => <ProjectEntry key={project.number} project={project} index={index} reducedMotion={reducedMotion} />)}
+          {projects.map((project, index) => <ProjectEntry key={project.number} project={project} index={index} />)}
         </div>
         <p className="projects-section__endmark"><span>KRISH / SELECTED WORK</span><span>01 &#8212; 04</span></p>
       </div>

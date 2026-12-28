@@ -1,35 +1,10 @@
-import { useEffect, useRef, useState, type PropsWithChildren } from 'react'
-import { useReducedMotion } from '../hooks/useReducedMotion'
+import type { PropsWithChildren } from 'react'
 import './contact-experience.css'
 
 const email = 'connectkrishchaudhary@gmail.com'
 
 function ContactReveal({ children, className = '' }: PropsWithChildren<{ className?: string }>) {
-  const elementRef = useRef<HTMLDivElement>(null)
-  const reducedMotion = useReducedMotion()
-  const [visible, setVisible] = useState(reducedMotion)
-
-  useEffect(() => {
-    if (reducedMotion) {
-      setVisible(true)
-      return
-    }
-    const element = elementRef.current
-    if (!element || !('IntersectionObserver' in window)) {
-      setVisible(true)
-      return
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setVisible(true)
-        observer.unobserve(element)
-      }
-    }, { threshold: 0.12 })
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [reducedMotion])
-
-  return <div ref={elementRef} className={`contact-reveal${visible ? ' is-visible' : ''}${reducedMotion ? ' is-still' : ''} ${className}`}>{children}</div>
+  return <div className={`contact-reveal scroll-reveal ${className}`}>{children}</div>
 }
 
 export function ContactExperience() {
