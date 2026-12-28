@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import './featured-projects.css'
 
@@ -51,29 +51,10 @@ const projects: Project[] = [
   },
 ]
 
-function ProjectVisual({ kind, number, reducedMotion }: { kind: Project['visual']; number: string; reducedMotion: boolean }) {
-  const visualRef = useRef<HTMLDivElement>(null)
-
-  const move = (event: PointerEvent<HTMLDivElement>) => {
-    if (reducedMotion || event.pointerType !== 'mouse') return
-    const bounds = event.currentTarget.getBoundingClientRect()
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5
-    visualRef.current?.style.setProperty('--visual-x', `${x * 8}px`)
-    visualRef.current?.style.setProperty('--visual-y', `${y * 8}px`)
-  }
-
-  const reset = () => {
-    visualRef.current?.style.setProperty('--visual-x', '0px')
-    visualRef.current?.style.setProperty('--visual-y', '0px')
-  }
-
+function ProjectVisual({ kind, number }: { kind: Project['visual']; number: string }) {
   return (
     <div
       className={`project-visual project-visual--${kind}`}
-      ref={visualRef}
-      onPointerMove={move}
-      onPointerLeave={reset}
       aria-hidden="true"
     >
       <span className="project-visual__index">FIELD NOTE / {number}</span>
@@ -112,7 +93,7 @@ function ProjectEntry({ project, index, reducedMotion }: { project: Project; ind
       className={`project-entry${project.featured ? ' project-entry--featured' : ''} project-entry--${project.visual}${visible ? ' is-visible' : ''}${reducedMotion ? ' is-still' : ''}`}
       style={{ '--entry-delay': `${index * 90}ms` } as CSSProperties}
     >
-      <div className="project-entry__visual-wrap"><ProjectVisual kind={project.visual} number={project.number} reducedMotion={reducedMotion} /></div>
+      <div className="project-entry__visual-wrap"><ProjectVisual kind={project.visual} number={project.number} /></div>
       <div className="project-entry__content">
         <div className="project-entry__eyebrow"><span>PROJECT / {project.number}</span><span>{project.status}</span></div>
         <h3>{project.name}</h3>

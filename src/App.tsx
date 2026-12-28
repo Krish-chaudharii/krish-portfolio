@@ -1,31 +1,10 @@
-import { useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { SectionContainer } from './components/layout/SectionContainer'
 import { AppShell } from './components/layout/AppShell'
 import { useReducedMotion } from './hooks/useReducedMotion'
 import { FeaturedProjects } from './sections/FeaturedProjects'
 
 function App() {
-  const heroRef = useRef<HTMLElement>(null)
   const reducedMotion = useReducedMotion()
-  const pointer = useRef({ x: 0, y: 0, frame: 0 })
-
-  const movePointer = (event: ReactPointerEvent<HTMLElement>) => {
-    if (reducedMotion || event.pointerType !== 'mouse') return
-    const bounds = event.currentTarget.getBoundingClientRect()
-    pointer.current.x = event.clientX - bounds.left
-    pointer.current.y = event.clientY - bounds.top
-    if (pointer.current.frame) return
-    pointer.current.frame = window.requestAnimationFrame(() => {
-      const hero = heroRef.current
-      if (hero) {
-        hero.style.setProperty('--pointer-x', `${pointer.current.x}px`)
-        hero.style.setProperty('--pointer-y', `${pointer.current.y}px`)
-        hero.style.setProperty('--drift-x', `${(pointer.current.x / bounds.width - .5) * 12}px`)
-        hero.style.setProperty('--drift-y', `${(pointer.current.y / bounds.height - .5) * 10}px`)
-      }
-      pointer.current.frame = 0
-    })
-  }
 
   return (
     <AppShell>
@@ -34,14 +13,6 @@ function App() {
       id="main"
       className={`hero${reducedMotion ? ' hero--still' : ''}`}
       aria-labelledby="hero-title"
-      ref={heroRef}
-      onPointerMove={movePointer}
-      onPointerLeave={() => {
-        heroRef.current?.style.setProperty('--pointer-x', '78%')
-        heroRef.current?.style.setProperty('--pointer-y', '38%')
-        heroRef.current?.style.setProperty('--drift-x', '0px')
-        heroRef.current?.style.setProperty('--drift-y', '0px')
-      }}
     >
       <div className="hero__ambient" aria-hidden="true" />
       <div className="hero__grid" aria-hidden="true" />
