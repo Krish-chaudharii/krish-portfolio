@@ -26,26 +26,33 @@ export function CustomCursor() {
       let active = false
       let hovered: Element | null = null
       let magnetic: HTMLElement | null = null
+      let magneticBounds: DOMRect | null = null
       let projectVisual: HTMLElement | null = null
+      let projectVisualBounds: DOMRect | null = null
       let capabilityGroup: HTMLElement | null = null
+      let capabilityGroupBounds: DOMRect | null = null
       let hero: HTMLElement | null = null
+      let heroBounds: DOMRect | null = null
 
       const resetMagnetic = () => {
         magnetic?.style.setProperty('--mag-x', '0px')
         magnetic?.style.setProperty('--mag-y', '0px')
         magnetic = null
+        magneticBounds = null
       }
 
       const resetProjectVisual = () => {
         projectVisual?.style.setProperty('--visual-x', '0px')
         projectVisual?.style.setProperty('--visual-y', '0px')
         projectVisual = null
+        projectVisualBounds = null
       }
 
       const resetCapabilityGroup = () => {
         capabilityGroup?.style.setProperty('--skill-x', '0px')
         capabilityGroup?.style.setProperty('--skill-y', '0px')
         capabilityGroup = null
+        capabilityGroupBounds = null
       }
 
       const resetHero = () => {
@@ -54,6 +61,7 @@ export function CustomCursor() {
         hero?.style.setProperty('--drift-x', '0px')
         hero?.style.setProperty('--drift-y', '0px')
         hero = null
+        heroBounds = null
       }
 
       const updateHover = (element: Element | null) => {
@@ -70,23 +78,27 @@ export function CustomCursor() {
         if (nextMagnetic !== magnetic) {
           resetMagnetic()
           magnetic = nextMagnetic
+          magneticBounds = magnetic?.getBoundingClientRect() ?? null
         }
 
         const nextVisual = project ? element?.closest<HTMLElement>('.project-visual') ?? null : null
         if (nextVisual !== projectVisual) {
           resetProjectVisual()
           projectVisual = nextVisual
+          projectVisualBounds = projectVisual?.getBoundingClientRect() ?? null
         }
 
         if (capability !== capabilityGroup) {
           resetCapabilityGroup()
           capabilityGroup = capability
+          capabilityGroupBounds = capabilityGroup?.getBoundingClientRect() ?? null
         }
 
         const nextHero = element?.closest<HTMLElement>('.hero') ?? null
         if (nextHero !== hero) {
           resetHero()
           hero = nextHero
+          heroBounds = hero?.getBoundingClientRect() ?? null
         }
       }
 
@@ -103,32 +115,28 @@ export function CustomCursor() {
         layer.style.setProperty('--light-x', `${currentX}px`)
         layer.style.setProperty('--light-y', `${currentY}px`)
 
-        if (magnetic) {
-          const bounds = magnetic.getBoundingClientRect()
-          magnetic.style.setProperty('--mag-x', `${Math.max(-5, Math.min(5, (currentX - bounds.left - bounds.width / 2) * 0.12))}px`)
-          magnetic.style.setProperty('--mag-y', `${Math.max(-5, Math.min(5, (currentY - bounds.top - bounds.height / 2) * 0.12))}px`)
+        if (magnetic && magneticBounds) {
+          magnetic.style.setProperty('--mag-x', `${Math.max(-5, Math.min(5, (currentX - magneticBounds.left - magneticBounds.width / 2) * 0.12))}px`)
+          magnetic.style.setProperty('--mag-y', `${Math.max(-5, Math.min(5, (currentY - magneticBounds.top - magneticBounds.height / 2) * 0.12))}px`)
         }
 
-        if (projectVisual) {
-          const bounds = projectVisual.getBoundingClientRect()
-          projectVisual.style.setProperty('--visual-x', `${((currentX - bounds.left) / bounds.width - 0.5) * 7}px`)
-          projectVisual.style.setProperty('--visual-y', `${((currentY - bounds.top) / bounds.height - 0.5) * 7}px`)
+        if (projectVisual && projectVisualBounds) {
+          projectVisual.style.setProperty('--visual-x', `${((currentX - projectVisualBounds.left) / projectVisualBounds.width - 0.5) * 7}px`)
+          projectVisual.style.setProperty('--visual-y', `${((currentY - projectVisualBounds.top) / projectVisualBounds.height - 0.5) * 7}px`)
         }
 
-        if (capabilityGroup) {
-          const bounds = capabilityGroup.getBoundingClientRect()
-          capabilityGroup.style.setProperty('--skill-x', `${((currentX - bounds.left) / bounds.width - 0.5) * 5}px`)
-          capabilityGroup.style.setProperty('--skill-y', `${((currentY - bounds.top) / bounds.height - 0.5) * 3}px`)
+        if (capabilityGroup && capabilityGroupBounds) {
+          capabilityGroup.style.setProperty('--skill-x', `${((currentX - capabilityGroupBounds.left) / capabilityGroupBounds.width - 0.5) * 5}px`)
+          capabilityGroup.style.setProperty('--skill-y', `${((currentY - capabilityGroupBounds.top) / capabilityGroupBounds.height - 0.5) * 3}px`)
         }
 
-        if (hero) {
-          const bounds = hero.getBoundingClientRect()
-          const x = currentX - bounds.left
-          const y = currentY - bounds.top
+        if (hero && heroBounds) {
+          const x = currentX - heroBounds.left
+          const y = currentY - heroBounds.top
           hero.style.setProperty('--pointer-x', `${x}px`)
           hero.style.setProperty('--pointer-y', `${y}px`)
-          hero.style.setProperty('--drift-x', `${(x / bounds.width - 0.5) * 12}px`)
-          hero.style.setProperty('--drift-y', `${(y / bounds.height - 0.5) * 10}px`)
+          hero.style.setProperty('--drift-x', `${(x / heroBounds.width - 0.5) * 12}px`)
+          hero.style.setProperty('--drift-y', `${(y / heroBounds.height - 0.5) * 10}px`)
         }
 
         if (active && (Math.abs(targetX - currentX) >= 0.2 || Math.abs(targetY - currentY) >= 0.2)) {
@@ -199,5 +207,5 @@ export function CustomCursor() {
     }
   }, [])
 
-  return <div className="cursor-environment" ref={layerRef} aria-hidden="true"><span className="custom-cursor" /></div>
+  return <div className="cursor-environment" ref={layerRef} aria-hidden="true"><span className="cursor-light" /><span className="custom-cursor" /></div>
 }
