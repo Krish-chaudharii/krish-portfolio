@@ -25,7 +25,7 @@ export function AppShell({ children }: PropsWithChildren) {
             <a className="site-footer__back-top" href="#top"><span>Back to top</span><span aria-hidden="true">&#8593;</span></a>
           </div>
           <div className="site-footer__base">
-            <span>Copyright &copy; 2026</span>
+            <span>Copyright &copy; 2026 Krish</span>
             <span>Independent practice / AI &amp; Engineering</span>
           </div>
         </div>

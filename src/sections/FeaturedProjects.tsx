@@ -8,7 +8,7 @@ type Project = {
   role?: string
   status: string
   technologies: string[]
-  visual: 'reliability' | 'forecast' | 'mapping' | 'campfire'
+  visual: 'reliability' | 'forecast' | 'mapping'
   featured?: boolean
 }
 
@@ -18,7 +18,7 @@ const projects: Project[] = [
     name: 'AI Reliability & Evaluation Platform',
     description: 'A research-oriented platform for evaluating LLM reliability, comparing automated judges with human labels, and surfacing performance regressions. Tested on 150 questions, it evaluates answerable and unanswerable cases separately\u2014a view that can reveal regressions hidden by combined scores. Current work focuses on improving human-label reliability and expanding validation.',
     status: 'Research in progress',
-    technologies: ['Python', 'LLM Evaluation', 'Model Evaluation'],
+    technologies: ['Python', 'LLM Evaluation', 'AI Reliability'],
     visual: 'reliability',
     featured: true,
   },
@@ -39,15 +39,6 @@ const projects: Project[] = [
     technologies: ['React', 'Vite', 'Tailwind CSS', 'Leaflet', 'OpenStreetMap', 'OSRM', 'Supabase'],
     visual: 'mapping',
   },
-  {
-    number: '04',
-    name: 'Campfire AI',
-    description: 'An AI-powered moderation and recommendation concept developed as a college mini project.',
-    role: 'College mini project',
-    status: 'Concept',
-    technologies: ['Python', 'FastAPI', 'AI'],
-    visual: 'campfire',
-  },
 ]
 
 function ProjectVisual({ kind, number }: { kind: Project['visual']; number: string }) {
@@ -60,7 +51,6 @@ function ProjectVisual({ kind, number }: { kind: Project['visual']; number: stri
       {kind === 'reliability' && <div className="reliability-visual"><span className="reliability-visual__axis">EVALUATION / TWO QUESTION TYPES</span><div className="reliability-visual__columns"><span><i /><i /><i /></span><span><i /><i /><i /></span></div><div className="reliability-visual__labels"><span>ANSWERABLE</span><span>UNANSWERABLE</span></div><b>Separate views.<br />Clearer signals.</b></div>}
       {kind === 'forecast' && <div className="forecast-visual"><span>SKILL DEMAND / HORIZONS</span><div className="forecast-visual__lines"><i /><i /><i /><i /><i /><i /></div><div className="forecast-visual__ticks"><span>NOW</span><span>HORIZON 01</span><span>HORIZON 02</span><span>HORIZON 03</span></div><b>24 <small>SKILLS</small></b></div>}
       {kind === 'mapping' && <div className="mapping-visual"><span className="mapping-visual__route mapping-visual__route--one" /><span className="mapping-visual__route mapping-visual__route--two" /><span className="mapping-visual__route mapping-visual__route--three" /><i className="mapping-visual__point mapping-visual__point--one" /><i className="mapping-visual__point mapping-visual__point--two" /><i className="mapping-visual__point mapping-visual__point--three" /><b>ACCESS / ROUTE / PLACE</b></div>}
-      {kind === 'campfire' && <div className="campfire-visual"><span>MODERATION<br />RECOMMENDATION</span><i /><i /><i /><b>CONCEPT STUDY</b></div>}
     </div>
   )
 }
@@ -90,13 +80,13 @@ export function FeaturedProjects() {
     <section className="projects-section" id="work" aria-labelledby="projects-title">
       <div className="projects-section__inner">
         <header className="projects-section__header">
-          <div><p className="projects-section__eyebrow"><i /> Selected work <span>/ 04 studies</span></p><h2 id="projects-title">Research into<br /><em>working systems.</em></h2></div>
+          <div><p className="projects-section__eyebrow"><i /> Selected work <span>/ 03 studies</span></p><h2 id="projects-title">Research into<br /><em>working systems.</em></h2></div>
           <p className="projects-section__intro">A selection of work across evaluation, forecasting and accessible technology.</p>
         </header>
         <div className="projects-list">
           {projects.map((project, index) => <ProjectEntry key={project.number} project={project} index={index} />)}
         </div>
-        <p className="projects-section__endmark"><span>KRISH / SELECTED WORK</span><span>01 &#8212; 04</span></p>
+        <p className="projects-section__endmark"><span>KRISH / SELECTED WORK</span><span>01 &#8212; 03</span></p>
       </div>
     </section>
   )

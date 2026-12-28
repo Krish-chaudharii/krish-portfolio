@@ -14,14 +14,12 @@
 .project-entry:nth-child(even) .project-entry__visual-wrap { order: 2; }
 .project-entry:nth-child(even) .project-entry__content { order: 1; }
 .project-entry--featured { grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr); padding-block: clamp(3.5rem, 8vw, 7.5rem); }
-.project-entry--campfire { grid-template-columns: minmax(240px, .7fr) minmax(0, 1.3fr); padding-block: clamp(2.5rem, 5vw, 4.5rem); }
 .project-entry__visual-wrap { min-width: 0; }
 .project-entry__content { min-width: 0; }
 .project-entry__eyebrow { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; color: #81817b; font-size: .55rem; letter-spacing: .12em; text-transform: uppercase; }
 .project-entry__eyebrow span:first-child { color: var(--color-acid); }
 .project-entry h3 { max-width: 17ch; margin: 0; font: 500 clamp(2.1rem, 4.1vw, 4.15rem)/1.02 var(--font-display); letter-spacing: -.065em; }
 .project-entry--featured h3 { max-width: 14ch; font-size: clamp(2.5rem, 5.2vw, 5rem); }
-.project-entry--campfire h3 { font-size: clamp(2rem, 3.5vw, 3.3rem); }
 .project-entry__description { max-width: 60ch; margin: 1.5rem 0 0; color: #a3a39d; font-size: .88rem; line-height: 1.8; }
 .project-entry__role { margin: .8rem 0 0; color: #d0d0ca; font-size: .68rem; letter-spacing: .035em; }
 .project-entry__stack { display: flex; flex-wrap: wrap; gap: .5rem .95rem; margin: 1.6rem 0 0; padding: 1rem 0 0; border-top: 1px solid rgba(255,255,255,.1); list-style: none; }
@@ -29,9 +27,9 @@
 .project-entry__stack li + li::before { content: "/"; margin-right: .95rem; color: #4e4e49; }
 .project-visual { --visual-x: 0px; --visual-y: 0px; position: relative; min-height: 310px; overflow: hidden; border: 1px solid rgba(255,255,255,.13); background-color: #101110; transition: border-color .3s ease, background-color .3s ease; }
 .project-visual__index { position: absolute; z-index: 2; top: 1rem; left: 1.1rem; color: #71716b; font-size: .5rem; letter-spacing: .13em; }
-.reliability-visual, .forecast-visual, .mapping-visual, .campfire-visual { position: absolute; inset: 0; transform: translate3d(var(--visual-x),var(--visual-y),0); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.reliability-visual, .forecast-visual, .mapping-visual { position: absolute; inset: 0; transform: translate3d(var(--visual-x),var(--visual-y),0); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
 .reliability-visual { padding: 4rem 2rem 1.5rem; }
-.reliability-visual__axis, .forecast-visual > span, .campfire-visual > span { color: #777771; font-size: .48rem; letter-spacing: .12em; }
+.reliability-visual__axis, .forecast-visual > span { color: #777771; font-size: .48rem; letter-spacing: .12em; }
 .reliability-visual__columns { height: 52%; display: flex; align-items: flex-end; gap: 16%; padding: 1.4rem 0 0 13%; border-bottom: 1px solid rgba(255,255,255,.17); background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(25% - 1px), rgba(255,255,255,.055) 25%); }
 .reliability-visual__columns > span { width: 26%; height: 100%; display: flex; align-items: flex-end; gap: 8%; border-bottom: 2px solid #74766e; }
 .reliability-visual__columns > span:last-child { border-color: var(--color-acid); }
@@ -55,10 +53,6 @@
 .mapping-visual__route--two { top: 40%; left: 22%; width: 55%; background: #65665f; transform: rotate(28deg); }.mapping-visual__route--three { top: 66%; left: 8%; width: 82%; background: var(--color-acid); opacity: .75; transform: rotate(-5deg); }
 .mapping-visual__point { position: absolute; width: 7px; height: 7px; border: 1px solid var(--color-paper); border-radius: 50%; background: #101110; box-shadow: 0 0 0 5px rgba(242,242,240,.055); }.mapping-visual__point--one { top: 28%; left: 24%; }.mapping-visual__point--two { top: 52%; left: 64%; border-color: var(--color-acid); }.mapping-visual__point--three { top: 72%; left: 42%; }
 .mapping-visual b { position: absolute; right: 1rem; bottom: 1rem; color: #787871; font-size: .45rem; font-weight: 400; letter-spacing: .12em; }
-.campfire-visual { padding: 4rem 1.5rem 1.5rem; border-left: 1px solid rgba(201,240,90,.45); }
-.campfire-visual > span { display: block; color: #a4a49d; line-height: 1.7; }
-.campfire-visual i { position: relative; display: block; width: 72%; height: 1px; margin-top: 1.2rem; background: rgba(255,255,255,.17); }.campfire-visual i:nth-of-type(2) { width: 54%; }.campfire-visual i:nth-of-type(3) { width: 63%; }
-.campfire-visual b { position: absolute; right: 1rem; bottom: 1rem; color: #686862; font-size: .42rem; font-weight: 400; letter-spacing: .12em; }
 .projects-section__endmark { display: flex; justify-content: space-between; margin: 1.2rem 0 0; color: #85857f; font-size: .5rem; letter-spacing: .13em; }
 
 @media (hover: hover) and (pointer: fine) {
@@ -69,11 +63,10 @@
   .projects-section { padding-top: 6rem; }
   .projects-section__header { align-items: flex-start; flex-direction: column; gap: 2rem; padding-bottom: 4rem; }
   .projects-section__intro { max-width: 34ch; }
-  .project-entry, .project-entry--featured, .project-entry--campfire { grid-template-columns: 1fr; gap: 2rem; padding-block: 3.5rem; }
+  .project-entry, .project-entry--featured { grid-template-columns: 1fr; gap: 2rem; padding-block: 3.5rem; }
   .project-entry:nth-child(even) .project-entry__visual-wrap, .project-entry:nth-child(even) .project-entry__content { order: initial; }
   .project-visual { min-height: clamp(270px, 70vw, 340px); }
   .project-entry h3, .project-entry--featured h3 { font-size: clamp(2.35rem, 9vw, 4rem); }
-  .project-entry--campfire h3 { font-size: clamp(2.1rem, 8vw, 3rem); }
 }
 @media (max-width: 480px) {
   .projects-section__header h2 { font-size: 3rem; }
@@ -84,5 +77,5 @@
   .project-entry__stack li + li::before { margin-right: .65rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .project-entry, .project-entry.is-visible, .project-entry.is-still, .reliability-visual, .forecast-visual, .mapping-visual, .campfire-visual { transform: none; opacity: 1; transition: none; }
+  .project-entry, .project-entry.is-visible, .project-entry.is-still, .reliability-visual, .forecast-visual, .mapping-visual { transform: none; opacity: 1; transition: none; }
 }

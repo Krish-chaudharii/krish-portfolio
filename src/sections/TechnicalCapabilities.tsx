@@ -5,7 +5,7 @@ const capabilities = [
   {
     number: '01',
     title: 'Programming languages',
-    items: ['Python', 'Java', 'C++'],
+    items: ['Python', 'Java'],
   },
   {
     number: '02',
@@ -85,7 +85,7 @@ export function TechnicalCapabilities() {
               <p className="achievement-feature__context">IIT Bombay <span>/</span> National Entrepreneurship Challenge 2025</p>
               <div className="achievement-feature__result">
                 <span>Basic Track<br />National Finalist</span>
-                <strong><small>ALL-INDIA RANK</small>37</strong>
+                <strong><small>OFFLINE FINAL RANK</small>37</strong>
               </div>
             </CapabilityReveal>
           </section>
