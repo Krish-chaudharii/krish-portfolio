@@ -5,6 +5,7 @@ type Project = {
   number: string
   name: string
   description: string
+  contribution: string
   role?: string
   status: string
   technologies: string[]
@@ -16,7 +17,8 @@ const projects: Project[] = [
   {
     number: '01',
     name: 'AI Reliability & Evaluation Platform',
-    description: 'A research-oriented platform for evaluating LLM reliability, comparing automated judges with human labels, and surfacing performance regressions. Tested on 150 questions, it evaluates answerable and unanswerable cases separately\u2014a view that can reveal regressions hidden by combined scores. Current work focuses on improving human-label reliability and expanding validation.',
+    description: 'Combined evaluation scores can hide LLM performance regressions. This research platform evaluates LLM reliability by comparing automated judges with human labels and reviewing answerable and unanswerable questions separately.',
+    contribution: 'Tested on 150 questions, the separate-view evaluation can surface regressions hidden by combined scores. Current work focuses on improving human-label reliability and expanding validation.',
     status: 'Research in progress',
     technologies: ['Python', 'LLM Evaluation', 'AI Reliability'],
     visual: 'reliability',
@@ -25,7 +27,8 @@ const projects: Project[] = [
   {
     number: '02',
     name: 'SPredicty',
-    description: 'An AI-based skill-demand forecasting project that analyses job-market data to predict emerging technology skill demand. Built around approximately 30,000 job postings, 24 skills and 14 features, with LightGBM forecasting across multiple horizons.',
+    description: 'SPredicty addresses the problem of anticipating emerging technology skill demand from job-market data. It analyses job-market postings to predict which technology skills are emerging in demand.',
+    contribution: 'Built around approximately 30,000 job postings, 24 skills and 14 features, using LightGBM to forecast demand across multiple horizons.',
     status: 'Forecasting project',
     technologies: ['Python', 'LightGBM', 'Machine Learning', 'Feature Engineering', 'Time Series Forecasting'],
     visual: 'forecast',
@@ -33,7 +36,8 @@ const projects: Project[] = [
   {
     number: '03',
     name: 'Way_Able',
-    description: 'An accessibility-focused mapping and navigation project built collaboratively. Contribution to a shared effort using open mapping and routing tools.',
+    description: 'Way_Able addresses accessibility in mapping and navigation, built collaboratively as a shared effort.',
+    contribution: 'Contributed to the shared implementation, which combines React, Vite and Tailwind CSS with Leaflet, OpenStreetMap and OSRM for open mapping and routing, alongside Supabase.',
     role: 'Contributor \u00b7 Collaborative project',
     status: 'Collaborative work',
     technologies: ['React', 'Vite', 'Tailwind CSS', 'Leaflet', 'OpenStreetMap', 'OSRM', 'Supabase'],
@@ -66,6 +70,7 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
         <div className="project-entry__eyebrow"><span>PROJECT / {project.number}</span><span>{project.status}</span></div>
         <h3>{project.name}</h3>
         <p className="project-entry__description">{project.description}</p>
+        <p className="project-entry__contribution"><span>Technical contribution</span>{project.contribution}</p>
         {project.role && <p className="project-entry__role">{project.role}</p>}
         <ul className="project-entry__stack" aria-label="Technologies">
           {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
