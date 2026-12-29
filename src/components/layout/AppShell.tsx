@@ -10,7 +10,7 @@ export function AppShell({ children }: PropsWithChildren) {
       <CustomCursor />
       <ScrollOrchestrator />
       <Navigation />
-      <main id="main">{children}</main>
+      <main id="main" tabIndex={-1}>{children}</main>
       <footer className="site-footer">
         <div className="site-footer__inner">
           <div className="site-footer__main">

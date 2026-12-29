@@ -1,8 +1,8 @@
 import type { PropsWithChildren } from 'react'
 import './education-journey.css'
 
-function JourneyReveal({ children, className = '' }: PropsWithChildren<{ className?: string }>) {
-  return <div className={`journey-reveal scroll-reveal ${className}`}>{children}</div>
+function JourneyReveal({ children, className = '', role }: PropsWithChildren<{ className?: string; role?: string }>) {
+  return <div role={role} className={`journey-reveal scroll-reveal ${className}`}>{children}</div>
 }
 
 export function EducationJourney() {
@@ -24,8 +24,8 @@ export function EducationJourney() {
             <span className="journey-category-heading__rule" />
           </JourneyReveal>
           <div className="journey-timeline" role="list">
-            <JourneyReveal className="journey-timeline__item">
-              <div className="journey-timeline__row" role="listitem">
+            <JourneyReveal className="journey-timeline__item" role="listitem">
+              <div className="journey-timeline__row">
                 <span className="journey-timeline__marker" aria-hidden="true" />
                 <div className="journey-timeline__body">
                   <p className="journey-timeline__period">Expected graduation: 2028</p>
@@ -36,8 +36,8 @@ export function EducationJourney() {
                 <span className="journey-timeline__index">01 / DEGREE</span>
               </div>
             </JourneyReveal>
-            <JourneyReveal className="journey-timeline__item">
-              <div className="journey-timeline__row" role="listitem">
+            <JourneyReveal className="journey-timeline__item" role="listitem">
+              <div className="journey-timeline__row">
                 <span className="journey-timeline__marker" aria-hidden="true" />
                 <div className="journey-timeline__body">
                   <p className="journey-timeline__period">August 2024 &#8212; February 2026</p>
