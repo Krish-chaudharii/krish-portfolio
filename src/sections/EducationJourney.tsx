@@ -63,7 +63,7 @@ export function EducationJourney() {
                 <li className="journey-feature">
                   <p className="journey-feature__period">2026&#8211;27 <span>/</span> Technical club</p>
                   <h4>President, Vividhata Club</h4>
-                  <p>Serving as president for the 2026&#8211;27 term. Alongside my technical studies, I&#8217;m interested in the teamwork and organisation behind student technical communities.</p>
+                  <p>Leading the club during the 2026&#8211;27 term, alongside my Computer Science studies &#8212; with a focus on teamwork and organisation in a student technical community.</p>
                 </li>
               </ul>
             </JourneyReveal>
@@ -81,8 +81,9 @@ export function EducationJourney() {
                   <li className="journey-compact-entry">
                     <p className="journey-compact-entry__period">2025 <span>/ National challenge</span></p>
                     <h4>IIT Bombay &#8212; National Entrepreneurship Challenge</h4>
-                    <p>Basic Track &#183; National Finalist</p>
-                    <p className="journey-compact-entry__rank">Online rank <strong>27</strong> &#183; Offline team rank <strong>37</strong></p>
+                    <p>Basic Track finalist</p>
+                    <p className="journey-compact-entry__rank">Online rank <strong>27</strong></p>
+                    <p className="journey-compact-entry__rank">Offline team rank <strong>37</strong></p>
                   </li>
                 </ul>
               </JourneyReveal>
