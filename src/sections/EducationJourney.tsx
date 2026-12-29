@@ -1,8 +1,8 @@
 import type { PropsWithChildren } from 'react'
 import './education-journey.css'
 
-function JourneyReveal({ children, className = '' }: PropsWithChildren<{ className?: string }>) {
-  return <div className={`journey-reveal scroll-reveal ${className}`}>{children}</div>
+function JourneyReveal({ children, className = '', role }: PropsWithChildren<{ className?: string; role?: string }>) {
+  return <div role={role} className={`journey-reveal scroll-reveal ${className}`}>{children}</div>
 }
 
 export function EducationJourney() {
@@ -11,10 +11,10 @@ export function EducationJourney() {
       <div className="journey-section__inner">
         <JourneyReveal className="journey-section__header">
           <div>
-            <p className="journey-section__eyebrow"><i /> Education &amp; journey <span>/ 03 chapters</span></p>
-            <h2 id="journey-title">Learning in<br /><em>motion.</em></h2>
+            <p className="journey-section__eyebrow"><i /> About <span>/ Background &amp; direction</span></p>
+            <h2 id="journey-title">CS student.<br /><em>AI focus.</em></h2>
           </div>
-          <p className="journey-section__intro">Formal study, student leadership and entrepreneurial exposure&#8212;shaping how I learn, collaborate and build.</p>
+          <p className="journey-section__intro">I&#8217;m a Computer Science student specialising in AI, interested in AI/ML engineering, research and software development. I&#8217;m drawn to building practical technology and exploring how technical ideas become useful products.</p>
         </JourneyReveal>
 
         <section className="journey-education" aria-labelledby="journey-education-title">
@@ -24,11 +24,11 @@ export function EducationJourney() {
             <span className="journey-category-heading__rule" />
           </JourneyReveal>
           <div className="journey-timeline" role="list">
-            <JourneyReveal className="journey-timeline__item">
-              <div className="journey-timeline__row" role="listitem">
+            <JourneyReveal className="journey-timeline__item" role="listitem">
+              <div className="journey-timeline__row">
                 <span className="journey-timeline__marker" aria-hidden="true" />
                 <div className="journey-timeline__body">
-                  <p className="journey-timeline__period">Graduation: 2028</p>
+                  <p className="journey-timeline__period">Expected graduation: 2028</p>
                   <h4>GL Bajaj Institute of Technology &amp; Management</h4>
                   <p className="journey-timeline__program">B.Tech <span>/</span> Computer Science Engineering (Artificial Intelligence)</p>
                   <p className="journey-timeline__detail">Dr. A.P.J. Abdul Kalam Technical University (AKTU)</p>
@@ -36,13 +36,14 @@ export function EducationJourney() {
                 <span className="journey-timeline__index">01 / DEGREE</span>
               </div>
             </JourneyReveal>
-            <JourneyReveal className="journey-timeline__item">
-              <div className="journey-timeline__row" role="listitem">
+            <JourneyReveal className="journey-timeline__item" role="listitem">
+              <div className="journey-timeline__row">
                 <span className="journey-timeline__marker" aria-hidden="true" />
                 <div className="journey-timeline__body">
                   <p className="journey-timeline__period">August 2024 &#8212; February 2026</p>
                   <h4>Indian Institute of Technology Ropar</h4>
                   <p className="journey-timeline__program">Hybrid Course <span>/</span> Major in Artificial Intelligence</p>
+                  <p className="journey-timeline__detail">Focused AI study in a hybrid learning format</p>
                 </div>
                 <span className="journey-timeline__index">02 / PROGRAMME</span>
               </div>
@@ -60,8 +61,9 @@ export function EducationJourney() {
             <JourneyReveal className="journey-feature-wrap">
               <ul className="journey-bullet-list">
                 <li className="journey-feature">
-                  <h4>President, Vividhata Club (2026–27)</h4>
-                  <p>Technical Club</p>
+                  <p className="journey-feature__period">2026&#8211;27 <span>/</span> Technical club</p>
+                  <h4>President, Vividhata Club</h4>
+                  <p>Leading the club during the 2026&#8211;27 term, alongside my Computer Science studies &#8212; with a focus on teamwork and organisation in a student technical community.</p>
                 </li>
               </ul>
             </JourneyReveal>
@@ -79,8 +81,9 @@ export function EducationJourney() {
                   <li className="journey-compact-entry">
                     <p className="journey-compact-entry__period">2025 <span>/ National challenge</span></p>
                     <h4>IIT Bombay &#8212; National Entrepreneurship Challenge</h4>
-                    <p>Basic Track National Finalist</p>
-                    <p className="journey-compact-entry__rank">Online rank <strong>27</strong>; the team finally secured rank <strong>37</strong> in the offline round.</p>
+                    <p>Basic Track finalist</p>
+                    <p className="journey-compact-entry__rank">Online rank <strong>27</strong></p>
+                    <p className="journey-compact-entry__rank">Offline team rank <strong>37</strong></p>
                   </li>
                 </ul>
               </JourneyReveal>
@@ -89,7 +92,7 @@ export function EducationJourney() {
           </div>
         </div>
 
-        <p className="journey-section__endmark"><span>STUDY / LEAD / PARTICIPATE</span><span>01 &#8212; 03</span></p>
+        <p className="journey-section__endmark"><span>AI / ML / RESEARCH / SOFTWARE</span><span>01 &#8212; 03</span></p>
       </div>
     </section>
   )

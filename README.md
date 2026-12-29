@@ -34,7 +34,7 @@ The production site is written to `dist/`. The preview command serves that build
 
 The project includes `vercel.json` with the Vite build command and `dist` output directory. Import the repository into Vercel and use the detected Vite project settings. This site uses in-page hash navigation and has no path-based routes, so it does not need a catch-all rewrite.
 
-Once the public domain is known, set `VITE_SITE_URL` in the deployment environment to the site origin, for example `https://your-confirmed-domain`. The build then adds the canonical URL and `og:url`. Without that setting, both tags are omitted. Do not commit a real `.env` file; `.env.example` is safe to commit.
+The canonical URL, `og:url`, Open Graph image and Twitter image default to the official production URL `https://krishchaudhary.vercel.app/`. To serve the site from a different origin, set `VITE_SITE_URL` in the deployment environment to that origin; the build then updates those URLs accordingly. Do not commit a real `.env` file; `.env.example` is safe to commit.
 
 ## Project structure
 

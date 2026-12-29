@@ -8,18 +8,18 @@
 .contact-section__lower { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr); align-items: end; gap: clamp(3rem, 9vw, 10rem); margin-top: clamp(3.5rem, 8vw, 7.5rem); }
 .contact-section__copy { max-width: 620px; }
 .contact-section__copy > p { max-width: 50ch; margin: 0; color: #a6a6a0; font-size: clamp(.95rem, 1.25vw, 1.15rem); line-height: 1.75; }
-.contact-cta { min-height: 58px; margin-top: 2rem; gap: clamp(2rem, 5vw, 4rem); padding-inline: 1.2rem; border-color: rgba(201,240,90,.55); font-size: .66rem; letter-spacing: .12em; }
+.contact-section .contact-cta { min-height: 58px; margin-top: 2rem; gap: clamp(2rem, 5vw, 4rem); padding-inline: 1.2rem; border-color: rgba(201,240,90,.55); font-size: .66rem; letter-spacing: .12em; }
 .contact-cta__arrow { color: var(--color-acid); font-size: .95rem; transition: transform .25s ease; }
-.contact-email { display: inline-flex; min-height: 44px; width: fit-content; align-items: center; margin-top: .6rem; padding-inline: .2rem; color: #85857f; font-size: .68rem; letter-spacing: .025em; transition: color .2s ease; }
-.contact-cta:focus-visible { border-color: var(--color-acid); background: rgba(201,240,90,.08); }
-.contact-cta:focus-visible .contact-cta__arrow { transform: translate(3px,-3px); }
+.contact-email { display: inline-flex; min-height: 44px; width: fit-content; align-items: center; margin-top: .9rem; padding-inline: .2rem; color: #b0b0aa; font-size: .8rem; letter-spacing: .02em; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: rgba(255,255,255,.25); text-underline-offset: .25em; transition: color .2s ease; }
+.contact-section .contact-cta:focus-visible { border-color: var(--color-acid); background: rgba(201,240,90,.08); }
+.contact-section .contact-cta:focus-visible .contact-cta__arrow { transform: translate(3px,-3px); }
 .contact-email:focus-visible { color: var(--color-acid); }
 .contact-socials { border-top: 1px solid rgba(255,255,255,.14); }
 .contact-socials a { display: grid; grid-template-columns: minmax(80px,.8fr) minmax(0,1.2fr) 1rem; align-items: center; gap: 1rem; min-height: 66px; border-bottom: 1px solid rgba(255,255,255,.12); transition: padding .28s cubic-bezier(.2,.7,.2,1), border-color .2s ease; }
 .contact-socials a:focus-visible { padding-inline: .4rem; border-color: rgba(201,240,90,.42); }
 .contact-socials a > span:first-child { color: #e2e2dc; font: 500 1rem/1.2 var(--font-display); transition: color .2s ease; }
 .contact-socials a:focus-visible > span:first-child { color: var(--color-acid); }
-.contact-socials__detail { color: #85857f; font-size: .58rem; }
+.contact-socials__detail { color: #999992; font-size: .66rem; line-height: 1.4; }
 .contact-socials__arrow { justify-self: end; color: #777771; font-size: .9rem; transition: color .2s ease, transform .2s ease; }
 .contact-socials a:focus-visible .contact-socials__arrow { color: var(--color-acid); transform: translate(2px,-2px); }
 .contact-reveal { opacity: 0; transform: translateY(22px); transition: opacity .72s ease var(--reveal-delay, 0ms), transform .72s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms); }
@@ -53,7 +53,7 @@
   .contact-section__heading h2 { font-size: clamp(3.25rem, 14vw, 5.6rem); }
   .contact-section__lower { grid-template-columns: 1fr; gap: 3rem; margin-top: 3rem; }
   .contact-section__copy > p { font-size: .92rem; }
-  .contact-cta { min-height: 54px; }
+  .contact-section .contact-cta { min-height: 54px; }
   .site-footer { padding-top: 2rem; }
   .site-footer__main { grid-template-columns: 1fr auto; gap: 1.5rem; }
   .site-footer__brand { grid-column: 1; }
@@ -65,11 +65,11 @@
 @media (max-width: 480px) {
   .contact-section__heading h2 { font-size: clamp(2.7rem, 13.2vw, 5.2rem); }
   .contact-socials a { grid-template-columns: 70px minmax(0,1fr) 1rem; gap: .7rem; }
-  .contact-socials__detail { font-size: .54rem; }
+  .contact-socials__detail { font-size: .6rem; }
 }
 @media (hover: hover) and (pointer: fine) {
-  .contact-cta:hover { border-color: var(--color-acid); background: rgba(201,240,90,.08); }
-  .contact-cta:hover .contact-cta__arrow { transform: translate(3px,-3px); }
+  .contact-section .contact-cta:hover { border-color: var(--color-acid); background: rgba(201,240,90,.08); }
+  .contact-section .contact-cta:hover .contact-cta__arrow { transform: translate(3px,-3px); }
   .contact-email:hover { color: var(--color-acid); }
   .contact-socials a:hover { padding-inline: .4rem; border-color: rgba(201,240,90,.42); }
   .contact-socials a:hover > span:first-child { color: var(--color-acid); }

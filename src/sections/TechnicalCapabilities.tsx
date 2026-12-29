@@ -10,17 +10,22 @@ const capabilities = [
   {
     number: '02',
     title: 'AI & machine learning',
-    items: ['Machine Learning', 'Supervised Learning', 'Predictive Modelling', 'Feature Engineering', 'Data Preprocessing', 'Model Evaluation', 'LightGBM', 'Scikit-learn', 'Time Series Forecasting'],
+    items: ['Machine Learning', 'Supervised Learning', 'Predictive Modelling', 'Time Series Forecasting', 'Feature Engineering', 'Data Preprocessing', 'Model Evaluation', 'LLM Evaluation', 'AI Reliability'],
   },
   {
     number: '03',
-    title: 'Frameworks & development',
-    items: ['React', 'Vite', 'Tailwind CSS', 'FastAPI'],
+    title: 'Libraries & frameworks',
+    items: ['Scikit-learn', 'LightGBM', 'React', 'FastAPI', 'Tailwind CSS'],
   },
   {
     number: '04',
     title: 'Databases & tools',
-    items: ['MySQL', 'Supabase', 'Git', 'GitHub', 'Leaflet', 'OpenStreetMap', 'OSRM'],
+    items: ['MySQL', 'Supabase', 'Git', 'GitHub', 'Vite'],
+  },
+  {
+    number: '05',
+    title: 'Mapping & routing',
+    items: ['Leaflet', 'OpenStreetMap', 'OSRM'],
   },
 ]
 
@@ -37,7 +42,7 @@ export function TechnicalCapabilities() {
             <p className="capabilities-section__eyebrow"><i /> Technical profile <span>/ skills &amp; learning</span></p>
             <h2 id="capabilities-title">Tools for<br /><em>the work.</em></h2>
           </div>
-          <p className="capabilities-section__intro">A working set across programming, machine learning and the systems used to build and evaluate applications.</p>
+          <p className="capabilities-section__intro">A working set spanning programming, AI/ML methods and application development&#8212;grouped by how each skill is used.</p>
         </CapabilityReveal>
 
         <div className="capability-list" aria-label="Technical skills">
@@ -67,11 +72,11 @@ export function TechnicalCapabilities() {
               </CapabilityReveal>
               <CapabilityReveal className="learning-entry">
                 <span className="learning-entry__index">L / 02</span>
-                <p>Palo Alto Networks cybersecurity certifications</p>
+                <p>Palo Alto Networks cybersecurity certification study</p>
               </CapabilityReveal>
               <CapabilityReveal className="learning-entry">
                 <span className="learning-entry__index">L / 03</span>
-                <p>Cisco Apply AI reviews</p>
+                <p>Cisco Apply AI review</p>
               </CapabilityReveal>
             </div>
           </section>
@@ -85,13 +90,13 @@ export function TechnicalCapabilities() {
               <p className="achievement-feature__context">IIT Bombay <span>/</span> National Entrepreneurship Challenge 2025</p>
               <div className="achievement-feature__result">
                 <span>Basic Track<br />National Finalist</span>
-                <strong><small>OFFLINE FINAL RANK</small>37</strong>
+                <strong><small>OFFLINE TEAM RANK</small>37</strong>
               </div>
             </CapabilityReveal>
           </section>
         </div>
 
-        <p className="capabilities-section__endmark"><span>LANGUAGE / MODEL / SYSTEM</span><span>01 — 04</span></p>
+        <p className="capabilities-section__endmark"><span>LANGUAGE / MODEL / SYSTEM</span><span>01 — 05</span></p>
       </div>
     </section>
   )

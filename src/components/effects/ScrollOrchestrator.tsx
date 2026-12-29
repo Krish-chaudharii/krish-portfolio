@@ -15,6 +15,23 @@ export function ScrollOrchestrator() {
   const reducedMotion = useReducedMotion()
 
   useEffect(() => {
+    const root = document.documentElement
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Tab') root.style.scrollBehavior = 'auto'
+    }
+    const handlePointerDown = () => {
+      root.style.scrollBehavior = ''
+    }
+    window.addEventListener('keydown', handleKeyDown, true)
+    window.addEventListener('pointerdown', handlePointerDown, { capture: true, passive: true })
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown, true)
+      window.removeEventListener('pointerdown', handlePointerDown, true)
+      root.style.scrollBehavior = ''
+    }
+  }, [])
+
+  useEffect(() => {
     registerAnimationPlugins()
     const progress = progressRef.current
     let revealObserver: IntersectionObserver | undefined

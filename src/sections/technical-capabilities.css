@@ -13,9 +13,9 @@
 .capability-group__index { padding-top: .25rem; color: #85857f; font-size: .55rem; letter-spacing: .12em; transition: color .25s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
 .capability-group__index i { margin-left: .35rem; color: #4d4d48; font-style: normal; }
 .capability-group h3 { margin: 0; color: #d6d6d0; font: 500 clamp(1.1rem, 1.8vw, 1.6rem)/1.25 var(--font-display); letter-spacing: -.035em; transition: color .25s ease; }
-.capability-group ul { display: flex; flex-wrap: wrap; gap: .62rem 0; margin: 0; padding: 0; list-style: none; }
-.capability-group li { color: #8e8e88; font-size: .76rem; line-height: 1.5; transition: color .25s ease; }
-.capability-group li + li::before { content: "/"; margin: 0 .78rem; color: #4c4c47; }
+.capability-group ul { display: flex; flex-wrap: wrap; gap: .68rem .78rem; margin: 0; padding: 0; list-style: none; }
+.capability-group li { color: #a6a6a0; font-size: .82rem; line-height: 1.5; transition: color .25s ease; }
+.capability-group li:not(:last-child)::after { content: "/"; margin-left: .78rem; color: #4c4c47; }
 .capabilities-section__lower { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(2.5rem, 7vw, 7rem); padding-top: clamp(4.5rem, 8vw, 7rem); }
 .capability-subsection-heading { padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,.14); }
 .capability-subsection-heading .capabilities-section__eyebrow { margin-bottom: 1rem; }
@@ -62,8 +62,9 @@
   .capabilities-section__header h2 { font-size: 3.2rem; }
   .capability-group { grid-template-columns: 2.3rem minmax(0,1fr); gap: .55rem .8rem; }
   .capability-group h3 { font-size: 1.05rem; }
-  .capability-group li { font-size: .71rem; }
-  .capability-group li + li::before { margin-inline: .55rem; }
+  .capability-group ul { column-gap: .55rem; }
+  .capability-group li { font-size: .76rem; }
+  .capability-group li:not(:last-child)::after { margin-left: .55rem; }
   .learning-entry { grid-template-columns: 3.4rem minmax(0,1fr); gap: .6rem; }
   .learning-entry p { font-size: .75rem; }
   .achievement-feature__result { gap: .7rem; }
