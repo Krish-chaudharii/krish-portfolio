@@ -2,9 +2,15 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
+const SOCIAL_IMAGE_PATH = 'images/krish-profile.jpeg'
+
+function replaceAttribute(html: string, pattern: RegExp, value: string) {
+  return html.replace(pattern, (_, prefix: string, suffix: string) => `${prefix}${value}${suffix}`)
+}
+
 export default defineConfig(({ mode }) => {
   const configuredSiteUrl = loadEnv(mode, '.', 'VITE_').VITE_SITE_URL?.trim()
-  let canonicalUrl: string | undefined
+  let siteUrl: string | undefined
 
   if (configuredSiteUrl) {
     const UrlConstructor = (globalThis as unknown as {
@@ -23,7 +29,7 @@ export default defineConfig(({ mode }) => {
     }
     url.search = ''
     url.hash = ''
-    canonicalUrl = url.href
+    siteUrl = url.href
   }
 
   return {
@@ -31,10 +37,23 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       {
-        name: 'optional-canonical-url',
+        name: 'site-url-metadata',
         transformIndexHtml(html: string) {
-          if (!canonicalUrl) return html
-          return html.replace('</head>', `    <link rel="canonical" href="${canonicalUrl}" />\n    <meta property="og:url" content="${canonicalUrl}" />\n  </head>`)
+          if (!siteUrl) return html
+          const socialImageUrl = `${siteUrl.endsWith('/') ? siteUrl : `${siteUrl}/`}${SOCIAL_IMAGE_PATH}`
+          return replaceAttribute(
+            replaceAttribute(
+              replaceAttribute(
+                replaceAttribute(html, /(<link rel="canonical" href=")[^"]*(")/, siteUrl),
+                /(<meta property="og:url" content=")[^"]*(")/,
+                siteUrl,
+              ),
+              /(<meta property="og:image" content=")[^"]*(")/,
+              socialImageUrl,
+            ),
+            /(<meta name="twitter:image" content=")[^"]*(")/,
+            socialImageUrl,
+          )
         },
       },
     ],
